@@ -18,11 +18,13 @@ namespace Dalleni.Domin.Models
             OfficialEntityMemberships = new List<OfficialEntityMembership> ();
             SavedQuestions = new List<SavedQuestion>();
             Ratings = new List<Rating>();
+            SuccessedAnswers = new List<SuccessedAnswer>();
             SecurityStamp = Guid.NewGuid().ToString("N");
         }
 
         private ApplicationUser(string fullName, string email, string userName, string? phoneNumber, string? profileImageUrl) : this()
         {
+            Id = Guid.NewGuid();
             FullName = RequireValue(fullName, nameof(fullName));
             Email = RequireValue(email, nameof(email));
             NormalizedEmail = Email.ToUpperInvariant();
@@ -73,6 +75,7 @@ namespace Dalleni.Domin.Models
         public ICollection<OfficialEntityMembership> OfficialEntityMemberships{ get;private set;}
         public ICollection<SavedQuestion> SavedQuestions { get; private set; }
         public ICollection<Rating> Ratings {get;private set;}
+        public ICollection<SuccessedAnswer> SuccessedAnswers {get;private set;}
 
         // -----------------------------
         // Factory

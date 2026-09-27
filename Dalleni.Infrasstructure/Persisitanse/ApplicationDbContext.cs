@@ -33,6 +33,7 @@ namespace Dalleni.Infrastructure.Persisitanse
 
         public DbSet<Notification> Notifications => Set<Notification>();
         public DbSet<UserDevice> UserDevices => Set<UserDevice>();
+        public DbSet<SuccessedAnswer> SuccessedAnswers => Set<SuccessedAnswer>();
 
         protected override void OnModelCreating(ModelBuilder builder)
         {

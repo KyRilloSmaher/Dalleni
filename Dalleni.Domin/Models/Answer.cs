@@ -22,6 +22,7 @@ namespace Dalleni.Domin.Models
         {
             Comments = new List<Comment>();
             Votes = new List<Vote>();
+            SuccessedAnswers = new List<SuccessedAnswer>();
         }
 
 
@@ -153,6 +154,13 @@ namespace Dalleni.Domin.Models
         public int SuccessCount { get; private set; }
 
         /// <summary>
+        /// Number of users who confirmed that the answer was unsuccessful.
+        ///
+        /// This is maintained independently from voting.
+        /// </summary>
+        public int UnsuccessCount { get; private set; }
+
+        /// <summary>
         /// Community score.
         ///
         /// Official answers do not receive score changes.
@@ -163,6 +171,8 @@ namespace Dalleni.Domin.Models
         public ICollection<Comment> Comments { get; private set; }
 
         public ICollection<Vote> Votes { get; private set; }
+
+        public ICollection<SuccessedAnswer> SuccessedAnswers {get; private set;}
 
         // =========================================================
         // Factory Methods
@@ -334,6 +344,51 @@ namespace Dalleni.Domin.Models
             if (Type == AnswerType.Community)
             {
                 Score -= ScoreRules.UnsuccessfulAnswer;
+            }
+
+            MarkUpdated();
+        }
+
+        // =========================================================
+        // Success
+        // =========================================================
+
+        /// <summary>
+        /// Marks the answer as successful.
+        ///
+        /// Only community answers participate in success scoring.
+        /// Official answers can still be considered successful by
+        /// the application without affecting community score.
+        /// </summary>
+        public void MarkAsUnsuccessful()
+        {
+            EnsureNotDeleted();
+
+            UnsuccessCount++;
+
+            if (Type == AnswerType.Community)
+            {
+                Score -= ScoreRules.UnsuccessfulAnswer;
+            }
+
+            MarkUpdated();
+        }
+
+        /// <summary>
+        /// Removes a successful confirmation.
+        /// </summary>
+        public void UnmarkAsUnSuccessful()
+        {
+            EnsureNotDeleted();
+
+            if (UnsuccessCount <= 0)
+                return;
+
+            UnsuccessCount--;
+
+            if (Type == AnswerType.Community)
+            {
+                Score += ScoreRules.UnsuccessfulAnswer;
             }
 
             MarkUpdated();

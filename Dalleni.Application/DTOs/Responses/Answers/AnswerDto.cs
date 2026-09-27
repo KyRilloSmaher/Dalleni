@@ -12,8 +12,13 @@ namespace Dalleni.Application.DTOs.Responses.Answers
         public int AuthorReputation { get; set; }
         public int UpVotes { get; set; }
         public int DownVotes { get; set; }
+        public bool UpVotedByCurrentUser {get; set;}
+        public bool DownVotedByCurrentUser {get; set;}
         public bool IsAccepted { get; set; }
-         public int SuccessCount { get; set; }
+        public int SuccessCount { get; set; }
+        public int UnsuccessCount { get; set; }
+        public bool MarkedSuccessedByCurrentUser {get; set;}
+        public bool MarkedUnsuccessedByCurrentUser {get; set;}
         public DateTime CreatedAt { get; set; }
         public DateTime? UpdatedAt { get; set; }
     }

@@ -24,7 +24,7 @@ namespace Dalleni.Application.Features.Answers.Queries
 
         public async Task<Response<AnswerDto>> Handle(GetAnswerByIdQuery request, CancellationToken cancellationToken)
         {
-            var answer = await _unitOfWork.Answers.GetByIdAsync(request.Id,false);
+            var answer = await _unitOfWork.Answers.GetAnswerByIdIntoDTOAsync(request.Id);
 
             if (answer == null)
             {

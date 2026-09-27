@@ -22,6 +22,7 @@ namespace Dalleni.Domin.Interfaces.Repositories
         IUserManager<TUser> UserManager { get; }
         INotificationRepository Notifications { get; }
         IUserDeviceRepository UserDevices { get; }
+        ISuccessedAnswerRepository SuccessedAnswersRepository {get;}
         IRepository<TEntity> Repository<TEntity>() where TEntity : class;
         Task<int> SaveChangesAsync(CancellationToken cancellationToken = default);
         Task BeginTransactionAsync(CancellationToken cancellationToken = default);

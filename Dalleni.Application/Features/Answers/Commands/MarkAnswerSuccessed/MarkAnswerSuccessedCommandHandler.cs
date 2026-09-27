@@ -1,43 +1,120 @@
+using Dalleni.Application.DTOs.Responses.Answers;
 using Dalleni.Application.Features.Answers.Commands.MarkAnswerSuccessed;
 using Dalleni.Domin.Helpers;
 using Dalleni.Domin.Interfaces.Handlers;
 using Dalleni.Domin.Interfaces.Repositories;
+using Dalleni.Domin.Models;
 using Dalleni.Domin.ResponsePattern;
 using MediatR;
-using Microsoft.Extensions.Logging;
 
-namespace Dalleni.Application.Features.Answers.Commands.MarkAnswerAsSuccessed
+namespace Dalleni.Application.Features.Answers.Commands.MarkAnswerAsSuccessed;
+
+public sealed class MarkAnswerAsSuccessedCommandHandler: IRequestHandler<MarkAnswerSuccessedCommand, Response<NewMarkAnswerAsSuccessorNotResponse>>
 {
-    public record MarkAnswerAsSuccessedCommandHandler : IRequestHandler<MarkAnswerSuccessedCommand, Response<bool>>
-    {
-        private readonly IUnitOfWork _unitOfWork;
-        private readonly IResponseHandler _responseHandler;
+    private readonly IUnitOfWork _unitOfWork;
+    private readonly IResponseHandler _responseHandler;
 
-        public MarkAnswerAsSuccessedCommandHandler(IUnitOfWork unitOfWork, IResponseHandler responseHandler)
+    public MarkAnswerAsSuccessedCommandHandler(IUnitOfWork unitOfWork,IResponseHandler responseHandler)
+    {
+        _unitOfWork = unitOfWork;
+        _responseHandler = responseHandler;
+    }
+
+    public async Task<Response<NewMarkAnswerAsSuccessorNotResponse>> Handle(MarkAnswerSuccessedCommand request,CancellationToken cancellationToken)
+    {
+        // 1. Validate current user
+        var currentUser = await _unitOfWork.Users.GetByIdAsync(
+            request.userId,
+            false);
+
+        if (currentUser is null)
         {
-            _unitOfWork = unitOfWork;
-            _responseHandler = responseHandler;
+            return _responseHandler.BadRequest<NewMarkAnswerAsSuccessorNotResponse>(
+                SystemMessages.USER_NOT_FOUND);
         }
 
-        public async Task<Response<bool>> Handle(MarkAnswerSuccessedCommand request, CancellationToken cancellationToken)
+        // 2. Get answer
+        var answer = await _unitOfWork.Answers.GetByIdAsync(
+            request.id,
+            true,
+            cancellationToken);
+
+        if (answer is null || answer.IsDeleted)
         {
-            var answer = await _unitOfWork.Answers.GetByIdAsync(request.id, true, cancellationToken);
+            return _responseHandler.NotFound<NewMarkAnswerAsSuccessorNotResponse>(
+                SystemMessages.NOT_FOUND);
+        }
 
-            if (answer == null || answer.IsDeleted)
-            {
-                return _responseHandler.NotFound<bool>(SystemMessages.NOT_FOUND);
-            }
-            if (answer.UserId == request.userId)
-            {
-                return _responseHandler.BadRequest<bool>(SystemMessages.CANNOT_MARK_OWN_ANSWER);
-            }
+        // 3. User cannot mark their own answer
+        if (answer.UserId == currentUser.Id)
+        {
+            return _responseHandler.BadRequest<NewMarkAnswerAsSuccessorNotResponse>(SystemMessages.CANNOT_MARK_OWN_ANSWER);
+        }
 
+        // 4. Check whether this user already has a success record
+        var existingMark =
+            await _unitOfWork.SuccessedAnswersRepository.AnswerMarkedByUser(
+                currentUser.Id,
+                answer.Id);
+
+        // 5. Already successful
+        if (existingMark is not null && existingMark.IsSuccessed)
+        {
+            var alreadyMarkedResponse =
+                NewMarkAnswerAsSuccessorNotResponse.Create(
+                    AnswerId: answer.Id,
+                    SuccessRecordId: existingMark.Id,
+                    newSuccessCount: answer.SuccessCount,
+                    NewUnsuccessCount: answer.UnsuccessCount);
+
+            return _responseHandler.Success(
+                alreadyMarkedResponse,
+                SystemMessages.ANSWER_ALREADY_MARKED_SUCCESSED);
+        }
+
+        // 6. Switch existing unsuccessful mark -> successful
+        if (existingMark is not null)
+        {
+            answer.UnmarkAsUnSuccessful();
             answer.MarkAsSuccessful();
+
+            existingMark.setSuccess(true);
 
             await _unitOfWork.SaveChangesAsync(cancellationToken);
 
-            return _responseHandler.Success(true, SystemMessages.SUCCESS);
+            var response =
+                NewMarkAnswerAsSuccessorNotResponse.Create(
+                    AnswerId: answer.Id,
+                    SuccessRecordId: existingMark.Id,
+                    newSuccessCount: answer.SuccessCount,
+                    NewUnsuccessCount: answer.UnsuccessCount);
 
-      }
+            return _responseHandler.Success(
+                response,
+                SystemMessages.TYPE_SWITCHED);
+        }
+
+        // 7. Create a new successful mark
+        var successed = SuccessedAnswer.Create(
+            userId: currentUser.Id,
+            answerId: answer.Id,
+            true);
+
+        answer.MarkAsSuccessful();
+
+        await _unitOfWork.SuccessedAnswersRepository.AddAsync(successed);
+
+        await _unitOfWork.SaveChangesAsync(cancellationToken);
+         // 8. Return result
+        var successResponse =
+            NewMarkAnswerAsSuccessorNotResponse.Create(
+                AnswerId: answer.Id,
+                SuccessRecordId: successed.Id,
+                newSuccessCount: answer.SuccessCount,
+                NewUnsuccessCount: answer.UnsuccessCount);
+
+        return _responseHandler.Success(
+            successResponse,
+            SystemMessages.SUCCESS);
     }
 }

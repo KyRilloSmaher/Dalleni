@@ -63,6 +63,9 @@ namespace Dalleni.Infrastructure.Migrations
                     b.Property<int>("Type")
                         .HasColumnType("int");
 
+                    b.Property<int>("UnsuccessCount")
+                        .HasColumnType("int");
+
                     b.Property<int>("UpVotes")
                         .HasColumnType("int");
 
@@ -839,6 +842,42 @@ namespace Dalleni.Infrastructure.Migrations
                     b.ToTable("Services");
                 });
 
+            modelBuilder.Entity("Dalleni.Domin.Models.SuccessedAnswer", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<Guid>("AnswerId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<DateTime>("CreatedAt")
+                        .HasColumnType("datetime2");
+
+                    b.Property<DateTime?>("DeletedAt")
+                        .HasColumnType("datetime2");
+
+                    b.Property<bool>("IsDeleted")
+                        .HasColumnType("bit");
+
+                    b.Property<bool>("IsSuccessed")
+                        .HasColumnType("bit");
+
+                    b.Property<DateTime?>("UpdatedAt")
+                        .HasColumnType("datetime2");
+
+                    b.Property<Guid>("UserId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("AnswerId");
+
+                    b.HasIndex("UserId", "AnswerId")
+                        .IsUnique();
+
+                    b.ToTable("SuccessedAnswers", (string)null);
+                });
+
             modelBuilder.Entity("Dalleni.Domin.Models.Tag", b =>
                 {
                     b.Property<Guid>("Id")
@@ -946,9 +985,6 @@ namespace Dalleni.Infrastructure.Migrations
                     b.Property<Guid?>("QuestionId")
                         .HasColumnType("uniqueidentifier");
 
-                    b.Property<Guid?>("QuestionId1")
-                        .HasColumnType("uniqueidentifier");
-
                     b.Property<int>("Type")
                         .HasColumnType("int");
 
@@ -963,8 +999,6 @@ namespace Dalleni.Infrastructure.Migrations
                     b.HasIndex("AnswerId");
 
                     b.HasIndex("QuestionId");
-
-                    b.HasIndex("QuestionId1");
 
                     b.HasIndex("UserId", "AnswerId")
                         .IsUnique()
@@ -1338,6 +1372,25 @@ namespace Dalleni.Infrastructure.Migrations
                     b.Navigation("OfficialEntity");
                 });
 
+            modelBuilder.Entity("Dalleni.Domin.Models.SuccessedAnswer", b =>
+                {
+                    b.HasOne("Dalleni.Domin.Models.Answer", "Answer")
+                        .WithMany("SuccessedAnswers")
+                        .HasForeignKey("AnswerId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.HasOne("Dalleni.Domin.Models.ApplicationUser", "User")
+                        .WithMany("SuccessedAnswers")
+                        .HasForeignKey("UserId")
+                        .OnDelete(DeleteBehavior.NoAction)
+                        .IsRequired();
+
+                    b.Navigation("Answer");
+
+                    b.Navigation("User");
+                });
+
             modelBuilder.Entity("Dalleni.Domin.Models.UserDevice", b =>
                 {
                     b.HasOne("Dalleni.Domin.Models.ApplicationUser", null)
@@ -1355,13 +1408,9 @@ namespace Dalleni.Infrastructure.Migrations
                         .OnDelete(DeleteBehavior.Restrict);
 
                     b.HasOne("Dalleni.Domin.Models.Question", "Question")
-                        .WithMany()
+                        .WithMany("Votes")
                         .HasForeignKey("QuestionId")
                         .OnDelete(DeleteBehavior.Restrict);
-
-                    b.HasOne("Dalleni.Domin.Models.Question", null)
-                        .WithMany("Votes")
-                        .HasForeignKey("QuestionId1");
 
                     b.HasOne("Dalleni.Domin.Models.ApplicationUser", "User")
                         .WithMany("Votes")
@@ -1431,6 +1480,8 @@ namespace Dalleni.Infrastructure.Migrations
                 {
                     b.Navigation("Comments");
 
+                    b.Navigation("SuccessedAnswers");
+
                     b.Navigation("Votes");
                 });
 
@@ -1451,6 +1502,8 @@ namespace Dalleni.Infrastructure.Migrations
                     b.Navigation("RefreshTokens");
 
                     b.Navigation("SavedQuestions");
+
+                    b.Navigation("SuccessedAnswers");
 
                     b.Navigation("Votes");
                 });

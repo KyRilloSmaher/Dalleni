@@ -91,6 +91,7 @@ namespace Dalleni.Infrasstructure
             services.AddScoped<IDomainEventDispatcher, DomainEventDispatcher>();
             services.AddScoped<INotificationRepository, NotificationRepository>();
             services.AddScoped<IUserDeviceRepository, UserDeviceRepository>();
+            services.AddScoped<ISuccessedAnswerRepository,SuccessedAnswerRepository>();
             //services.Scan(scan => scan
             //    .FromAssembliesOf<TokenService>()
             //    .AddClasses()

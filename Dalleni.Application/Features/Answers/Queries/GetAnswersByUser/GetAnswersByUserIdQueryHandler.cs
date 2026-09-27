@@ -24,7 +24,7 @@ namespace Dalleni.Application.Features.Answers.Queries
 
         public async Task<Response<IEnumerable<AnswerDto>>> Handle(GetAnswersByUserIdQuery request, CancellationToken cancellationToken)
         {
-            var answers = await _unitOfWork.Answers.GetByUserIdAsync(request.UserId, false, cancellationToken);
+            var answers = await _unitOfWork.Answers.GetByUserIdAsync(request.UserId, cancellationToken);
 
             if (answers == null)
             {

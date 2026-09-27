@@ -28,7 +28,7 @@ namespace Dalleni.Application.Features.Answers.Queries
             {
                 return _responseHandler.NotFound<IEnumerable<AnswerDto>>(SystemMessages.QUESTION_NOT_FOUND);
             }
-            var answers = await _unitOfWork.Answers.GetByQuestionIdAsync(request.QuestionId, false, cancellationToken);
+            var answers = await _unitOfWork.Answers.GetByQuestionIdAsync(request.QuestionId, request.userId, cancellationToken);
 
 
             if (answers == null)

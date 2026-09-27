@@ -4,6 +4,7 @@ using Dalleni.Application.DTOs.Responses.Answers;
 using Dalleni.Application.Features.Answers.Commands.AcceptAnswer;
 using Dalleni.Application.Features.Answers.Commands.CreateAnswer;
 using Dalleni.Application.Features.Answers.Commands.DeleteAnswer;
+using Dalleni.Application.Features.Answers.Commands.DeleteSuccessMark;
 using Dalleni.Application.Features.Answers.Commands.MarkAnswerSuccessed;
 using Dalleni.Application.Features.Answers.Commands.UnAcceptAnswer;
 using Dalleni.Application.Features.Answers.Commands.UnmarkAnswerAsSuccessed;
@@ -35,10 +36,12 @@ namespace Dalleni.API.Controllers
             return FinalResponse(result);
         }
         [HttpGet(APIROUTES.Answers.GetByQuestionId)]
+        [Authorize(AuthenticationSchemes = JwtBearerDefaults.AuthenticationScheme)]
         [ProducesResponseType(typeof(Response<IEnumerable<AnswerDto>>), StatusCodes.Status200OK)]
         public async Task<IActionResult> GetByQuestionIdAsync([FromRoute] Guid id)
         {
-            var result = await _mediator.Send(new GetAnswersByQuestionIdQuery(id));
+            var userid = GetCurrentUserId();
+            var result = await _mediator.Send(new GetAnswersByQuestionIdQuery(id,userid));
             return FinalResponse(result);
         }
         [HttpGet(APIROUTES.Answers.GetByUser)]
@@ -66,20 +69,20 @@ namespace Dalleni.API.Controllers
         }
         [HttpPost(APIROUTES.Answers.MarkAsSuccessful)]
         [Authorize(AuthenticationSchemes = JwtBearerDefaults.AuthenticationScheme)]
-        [ProducesResponseType(typeof(Response<bool>), StatusCodes.Status200OK)]
+        [ProducesResponseType(typeof(Response<NewMarkAnswerAsSuccessorNotResponse>), StatusCodes.Status200OK)]
         public async Task<IActionResult> MarkAsSuccessfulAsync([FromRoute] Guid id)
         {
             var userId = Guid.Parse(User.FindFirstValue(ClaimTypes.NameIdentifier)!);
             var result = await _mediator.Send(new MarkAnswerSuccessedCommand(id, userId));
             return FinalResponse(result);
         }
-        [HttpPost(APIROUTES.Answers.UnmarkAsSuccessful)]
+        [HttpPost(APIROUTES.Answers.MarkAsunSuccessful)]
         [Authorize(AuthenticationSchemes = JwtBearerDefaults.AuthenticationScheme)]
-        [ProducesResponseType(typeof(Response<bool>), StatusCodes.Status200OK)]
-        public async Task<IActionResult> UnmarkAsSuccessfulAsync([FromRoute] Guid id)
+        [ProducesResponseType(typeof(Response<NewMarkAnswerAsSuccessorNotResponse>), StatusCodes.Status200OK)]
+        public async Task<IActionResult> MarkAsUnsuccessfulAsync([FromRoute] Guid id)
         {
             var userId = Guid.Parse(User.FindFirstValue(ClaimTypes.NameIdentifier)!);
-            var result = await _mediator.Send(new UnmarkAnswerAsSuccessedCommand(id, userId));
+            var result = await _mediator.Send(new MarkAnswerAsUnsucessedCommand(id, userId));
             return FinalResponse(result);
         }
 
@@ -123,6 +126,14 @@ namespace Dalleni.API.Controllers
             return FinalResponse(result);
         }
 
-
+        [HttpDelete(APIROUTES.Answers.DeleteMarkSuccessful)]
+        [Authorize(AuthenticationSchemes = JwtBearerDefaults.AuthenticationScheme)]
+        [ProducesResponseType(typeof(Response<bool>), StatusCodes.Status200OK)]
+        public async Task<IActionResult> DeleteMarkSuccessfulAsync([FromRoute] Guid id)
+        {
+            var userId = Guid.Parse(User.FindFirstValue(ClaimTypes.NameIdentifier)!);
+            var result = await _mediator.Send(new DeleteSuccessMarkCommand( userId,id));
+            return FinalResponse(result);
+        }
     }
 }

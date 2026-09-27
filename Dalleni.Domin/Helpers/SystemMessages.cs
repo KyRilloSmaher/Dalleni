@@ -17,6 +17,7 @@ namespace Dalleni.Domin.Helpers
         public const string RECORD_DELETED = "Record deleted successfully.";
         public const string SETTINGS_SAVED = "Settings saved successfully.";
         public const string ALREADY_ACTIVE = "Already Active.";
+        public const string TYPE_SWITCHED = "Type was Switched Successfully.";
         // =====================
         // ⚠️ Common Validation / Errors
         // =====================
@@ -113,7 +114,8 @@ namespace Dalleni.Domin.Helpers
         public const string CANNOT_UNACCEPT_OWN_ANSWER = "You cannot unaccept your own answer.";
         public const string ANSWER_NOT_ACCEPTED = "This answer is not accepted.";
         public const string ANSWER_ALREADY_ACCEPTED = "This answer is already accepted.";
-
+        public const string ANSWER_ALREADY_MARKED_SUCCESSED = "This answer is already Marked Successed By Current user.";
+        public const string ANSWER_ALREADY_MARKED_UNSUCCESSED = "This answer is already Marked Unsuccessed By Current user.";
         public const string CANNOT_MARK_OWN_ANSWER = "You cannot mark your own answer as successful.";
         public const string CANNOT_UNMARK_OWN_ANSWER = "You cannot unmark your own answer as successful.";
        

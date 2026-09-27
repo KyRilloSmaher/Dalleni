@@ -4,5 +4,5 @@ using MediatR;
 
 namespace Dalleni.Application.Features.Answers.Queries
 {
-    public record GetAnswersByQuestionIdQuery(Guid QuestionId) : IRequest<Response<IEnumerable<AnswerDto>>>;
+    public record GetAnswersByQuestionIdQuery(Guid QuestionId , Guid userId) : IRequest<Response<IEnumerable<AnswerDto>>>;
 }

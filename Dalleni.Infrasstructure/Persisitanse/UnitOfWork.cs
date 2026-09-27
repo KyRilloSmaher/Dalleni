@@ -38,7 +38,8 @@ namespace Dalleni.Infrastructure.Persisitanse
             IDomainEventDispatcher dispatcher,
             IRatingRepository ratings,
             INotificationRepository notifications,
-            IUserDeviceRepository userDevices)
+            IUserDeviceRepository userDevices,
+            ISuccessedAnswerRepository successedAnswerRepository)
         {
             _context = context ?? throw new ArgumentNullException(nameof(context));
             Users = users;
@@ -62,6 +63,7 @@ namespace Dalleni.Infrastructure.Persisitanse
             Ratings = ratings;
             Notifications = notifications;
             UserDevices = userDevices;
+            SuccessedAnswersRepository = successedAnswerRepository;
         }
 
         public IApplicationUserRepository Users { get; }
@@ -87,6 +89,8 @@ namespace Dalleni.Infrastructure.Persisitanse
         public IOfficialEntityInvitationRepository OfficialEntityInvitations { get; }
         public INotificationRepository Notifications { get; }
         public IUserDeviceRepository UserDevices { get; }
+
+        public ISuccessedAnswerRepository SuccessedAnswersRepository {get;}
 
         public IRepository<T> Repository<T>() where T : class
         {
