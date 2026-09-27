@@ -37,7 +37,7 @@ public class AnswerRepositoryTests
         
         var repository = new AnswerRepository(context);
 
-        var result = await repository.GetByQuestionIdAsync(question1.Id);
+        var result = await repository.GetByQuestionIdAsync(question1.Id,user.Id);
 
         Assert.Equal(2, result.Count());
         Assert.All(result, a => Assert.Equal(question1.Id, a.QuestionId));

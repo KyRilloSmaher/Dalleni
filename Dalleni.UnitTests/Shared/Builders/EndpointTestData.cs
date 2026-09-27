@@ -52,6 +52,10 @@ public static class EndpointTestData
             AuthorName = "Test User"
         };
     }
+    public static SuccessedAnswer SuccessedAnswerEntitiy(Guid Userid , Guid Answerid , bool Sucess = true)
+    {
+        return  SuccessedAnswer.Create(Userid,Answerid , Sucess);
+    }
 
     public static TokenReponseDto TokenResponse()
     {

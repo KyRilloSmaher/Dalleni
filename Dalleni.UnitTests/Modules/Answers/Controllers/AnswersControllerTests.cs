@@ -21,10 +21,12 @@ public class AnswersControllerTests
     [Fact]
     public async Task GetByQuestionIdAsync_SendsQueryAndReturnsOk()
     {
+        var userId = Guid.NewGuid();
         var response = ResponseFactory.Ok<IEnumerable<AnswerDto>>(new[] { EndpointTestData.AnswerDto() });
         _mediator.Setup(x => x.Send(It.IsAny<GetAnswersByQuestionIdQuery>(), It.IsAny<CancellationToken>()))
             .ReturnsAsync(response);
         var controller = new AnswersController(_mediator.Object);
+        ControllerTestHelper.SetUser(controller, userId);
 
         var result = await controller.GetByQuestionIdAsync(Guid.NewGuid());
 
