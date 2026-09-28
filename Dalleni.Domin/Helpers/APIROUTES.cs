@@ -90,7 +90,7 @@ namespace Dalleni.Domin.Helpers
 
             public const string MarkAsSuccessful = Prefix + SingleRoute + "/mark-as-successful";
             public const string MarkAsunSuccessful = Prefix + SingleRoute + "/mark-as-unsuccessful";
-            public const string DeleteMarkSuccessful = Prefix + SingleRoute + "/delete";
+            public const string DeleteMarkSuccessful = Prefix + "successful-mark/"+ SingleRoute + "/delete";
             public const string AcceptAnswer = Prefix + SingleRoute + "/accept-answer";
             public const string UnacceptAnswer = Prefix + SingleRoute + "/unaccept-answer";
             public const string GetAcceptedAnswer = Prefix + "question/" + SingleRoute + "/accepted-answer";
