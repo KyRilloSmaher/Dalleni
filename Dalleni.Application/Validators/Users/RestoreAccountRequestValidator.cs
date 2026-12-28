@@ -15,6 +15,9 @@ namespace Dalleni.Application.Validators.Users
                 .WithMessage("Invalid email format.")
                 ;
 
+            RuleFor(x => x.Password)
+                .NotEmpty().WithMessage("Password is required.");
+
             RuleFor(x => x.PhoneNumber)
                 .NotEmpty().WithMessage("Phone number is required.")
                 .Must(p => ValidationsAndUniques.IsValid(ValidationsAndUniques.StringType.PHONE_NO, p))

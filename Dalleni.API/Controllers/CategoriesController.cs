@@ -1,3 +1,4 @@
+using Dalleni.Application.Features.Categories.Queries.GetById;
 using Dalleni.API.Bases;
 using Dalleni.Application.DTOs.Requests.Base;
 using Dalleni.Application.DTOs.Responses.Categories;
@@ -34,5 +35,9 @@ namespace Dalleni.API.Controllers
             var result = await _mediator.Send(new GetQuestionsByCategoryIdQuery(request, id));
             return FinalResponse(result);
         }
+
+        [HttpGet(APIROUTES.Categories.GetById)]
+        public async Task<IActionResult> GetByIdAsync([FromRoute] Guid id)
+            => FinalResponse(await _mediator.Send(new GetCategoryByIdQuery(id)));
     }
 }

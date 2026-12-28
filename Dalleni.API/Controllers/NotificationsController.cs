@@ -1,3 +1,4 @@
+using Dalleni.Application.Features.Notifications.Commands.MarkAllAsRead;
 
 using Dalleni.API.Bases;
 using Dalleni.Application.DTOs.Requests.Base;
@@ -59,5 +60,9 @@ namespace Dalleni.API.Controllers
             var result = await _mediator.Send(new MarkNotificationAsReadCommand(userId,id));
             return FinalResponse(result);
         }
+
+        [HttpPut(APIROUTES.Notifications.MarkAllAsRead)]
+        public async Task<IActionResult> MarkAllAsReadAsync()
+            => FinalResponse(await _mediator.Send(new MarkAllNotificationsAsReadCommand(GetCurrentUserId())));
     }
 }

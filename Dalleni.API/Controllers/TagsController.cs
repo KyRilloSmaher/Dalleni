@@ -1,3 +1,4 @@
+using Dalleni.Application.Features.Tags.Queries.Search;
 using Dalleni.API.Bases;
 using Dalleni.Application.DTOs.Requests.Base;
 using Dalleni.Application.DTOs.Responses.Questions;
@@ -38,5 +39,9 @@ namespace Dalleni.API.Controllers
             var result = await _mediator.Send(new GetByTagQuery(id ,request,userId));
             return FinalResponse(result);
         }
+
+        [HttpGet(APIROUTES.Tags.Search)]
+        public async Task<IActionResult> SearchAsync([FromQuery] string query)
+            => FinalResponse(await _mediator.Send(new SearchTagsQuery(query)));
     }
 }

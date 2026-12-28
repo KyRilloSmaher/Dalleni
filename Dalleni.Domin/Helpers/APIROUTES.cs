@@ -224,6 +224,7 @@ namespace Dalleni.Domin.Helpers
             public const string GetMyNotifications = Prefix + "my-notifications";
             public const string MarkAsRead = Prefix +SingleRoute+ "/mark-as-read";
             public const string GetUnreadCount = Prefix + "unread-count";
+            public const string MarkAllAsRead = Prefix + "mark-all-as-read";
         }
         #endregion
     

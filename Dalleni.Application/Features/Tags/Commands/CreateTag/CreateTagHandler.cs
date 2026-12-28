@@ -35,7 +35,7 @@ namespace Dalleni.Application.Features.Tags.Commands.CreateTag
 
                 return _responseHandler.Success(tag.Id, SystemMessages.RECORD_ADDED);
             }
-            catch (Exception ex)
+            catch (Dalleni.Domin.Exceptions.AppException ex)
             {
                 _logger.LogError(ex, "Error creating tag {TagName}", request.Name);
                 return _responseHandler.BadRequest<Guid>(ex.Message);
