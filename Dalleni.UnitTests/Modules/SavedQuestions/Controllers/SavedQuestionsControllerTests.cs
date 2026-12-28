@@ -38,6 +38,7 @@ public class SavedQuestionsControllerTests
             .ReturnsAsync(response);
         var controller = new SavedQuestionsController(_mediator.Object);
 
+        ControllerTestHelper.SetUser(controller, Guid.NewGuid());
         var result = await controller.CreateAsync(new AddSavedQuestionCommand(Guid.NewGuid(), Guid.NewGuid()));
 
         Assert.Same(response, Assert.IsType<OkObjectResult>(result).Value);
@@ -51,6 +52,7 @@ public class SavedQuestionsControllerTests
             .ReturnsAsync(response);
         var controller = new SavedQuestionsController(_mediator.Object);
 
+        ControllerTestHelper.SetUser(controller, Guid.NewGuid());
         var result = await controller.RemoveAsync(Guid.NewGuid());
 
         Assert.Same(response, Assert.IsType<OkObjectResult>(result).Value);

@@ -67,7 +67,7 @@ namespace Dalleni.Application.Features.Authantications.ConfirmOTPForResetPasswor
 
             user.ResetPasswordConfirmed = true;
             user.OTP = null;
-            user.OTPExpiryTime = null;
+            user.OTPExpiryTime = DateTime.UtcNow.AddMinutes(10); // window to set the password
             user.OTPAttempts = 0;
             await _unitOfWork.UserManager.UpdateAsync(user);
             await _unitOfWork.SaveChangesAsync(cancellationToken);

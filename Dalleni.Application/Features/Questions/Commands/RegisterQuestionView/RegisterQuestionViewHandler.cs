@@ -34,7 +34,7 @@ namespace Dalleni.Application.Features.Questions.Commands.RegisterQuestionView
 
                 return _responseHandler.Success(true, SystemMessages.SUCCESS);
             }
-            catch (Exception ex)
+            catch (Dalleni.Domin.Exceptions.AppException ex)
             {
                 _logger.LogError(ex, "Error registering view for question {QuestionId}", request.Id);
                 return _responseHandler.BadRequest<bool>(ex.Message);

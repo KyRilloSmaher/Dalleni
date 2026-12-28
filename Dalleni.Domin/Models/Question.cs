@@ -31,8 +31,7 @@ namespace Dalleni.Domin.Models
             CategoryId = DomainGuard.AgainstEmpty(categoryId, nameof(categoryId));
 
             CreatedAt = DateTime.UtcNow;
-            Score = GetHotScore();
-        }
+                    }
 
         public Guid Id { get; private set; }
 
@@ -188,6 +187,15 @@ namespace Dalleni.Domin.Models
          /// Decreases the vote count and score based on the type of vote being removed.
          /// </summary>
          /// <param name="voteType"></param>
+        public void ClearAcceptedAnswer(Guid answerId)
+        {
+            EnsureNotDeleted();
+            if (AcceptedAnswerId != answerId) return;
+            AcceptedAnswerId = null;
+            Score -= ScoreRules.SuccessfulAnswer;
+            MarkUpdated();
+        }
+
         public bool DecreaseVote(VoteType voteType)
         {
             EnsureNotDeleted();
@@ -227,11 +235,6 @@ namespace Dalleni.Domin.Models
         // -----------------------------
         // Ranking Algorithm
         // -----------------------------
-        public double GetHotScore()
-        {
-            var ageInHours = (DateTime.UtcNow - CreatedAt).TotalHours;
-            this.Score = Score / Math.Pow((ageInHours + 2), 1.5);
-            return Score;
-        }
+
     }
 }

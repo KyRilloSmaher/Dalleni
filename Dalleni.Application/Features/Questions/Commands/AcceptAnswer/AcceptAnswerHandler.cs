@@ -53,7 +53,7 @@ namespace Dalleni.Application.Features.Questions.Commands.AcceptAnswer
 
                 return _responseHandler.Success(true, SystemMessages.RECORD_UPDATED);
             }
-            catch (Exception ex)
+            catch (Dalleni.Domin.Exceptions.AppException ex)
             {
                 _logger.LogError(ex, "Error accepting answer {AnswerId} for question {QuestionId}", request.AnswerId, request.QuestionId);
                 return _responseHandler.BadRequest<bool>(ex.Message);

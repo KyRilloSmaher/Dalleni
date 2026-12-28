@@ -36,7 +36,7 @@ namespace Dalleni.Application.Features.Answers.Commands.DeleteAnswer
 
                 return _responseHandler.Success(true, SystemMessages.RECORD_DELETED);
             }
-            catch (Exception ex)
+            catch (Dalleni.Domin.Exceptions.AppException ex)
             {
                 _logger.LogError(ex, "Error deleting answer {AnswerId}", request.Id);
                 return _responseHandler.BadRequest<bool>(ex.Message);

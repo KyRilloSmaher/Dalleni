@@ -35,6 +35,9 @@ public class AcceptAnswerCommandHandlerTests
         _unitOfWorkMock.Setup(x => x.Answers.GetByIdAsync(answer.Id, true, It.IsAny<CancellationToken>()))
             .ReturnsAsync(answer);
 
+        var question = EndpointTestData.Question(userId: authorId);
+        _unitOfWorkMock.Setup(x => x.Questions.GetByIdAsync(answer.QuestionId, true, It.IsAny<CancellationToken>()))
+            .ReturnsAsync(question);
         var handler = new AcceptAnswerCommandHandler(_unitOfWorkMock.Object, _responseHandlerMock.Object);
 
         var response = await handler.Handle(command, CancellationToken.None);
@@ -54,6 +57,8 @@ public class AcceptAnswerCommandHandlerTests
         _unitOfWorkMock.Setup(x => x.Answers.GetByIdAsync(answer.Id, true, It.IsAny<CancellationToken>()))
             .ReturnsAsync(answer);
 
+        _unitOfWorkMock.Setup(x => x.Questions.GetByIdAsync(answer.QuestionId, true, It.IsAny<CancellationToken>()))
+            .ReturnsAsync(EndpointTestData.Question(userId: authorId));
         var handler = new AcceptAnswerCommandHandler(_unitOfWorkMock.Object, _responseHandlerMock.Object);
 
         var response = await handler.Handle(command, CancellationToken.None);

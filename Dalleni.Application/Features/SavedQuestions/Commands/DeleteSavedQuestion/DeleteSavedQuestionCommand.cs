@@ -8,5 +8,5 @@ using System.Text;
 namespace Dalleni.Application.Features.SavedQuestions.Commands.DeleteSavedQuestion
 {
 
-    public record DeleteSavedQuestionCommand(Guid Id) : IRequest<Response<bool>>;
+    public record DeleteSavedQuestionCommand(Guid Id, Guid UserId) : IRequest<Response<bool>>;
 }

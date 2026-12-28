@@ -24,7 +24,7 @@ namespace Dalleni.Application.Features.SavedQuestions.Commands.DeleteSavedQuesti
         public async Task<Response<bool>> Handle(DeleteSavedQuestionCommand request, CancellationToken cancellationToken)
         {
             var savedQuestion = await _unitOfWork.SavedQuestionsRepository.GetByIdAsync(request.Id,true);
-            if (savedQuestion == null)
+            if (savedQuestion == null || savedQuestion.UserId != request.UserId)
             {
                 return _responseHandler.BadRequest<bool>(SystemMessages.FAILED);
             }

@@ -45,7 +45,7 @@ namespace Dalleni.Application.Features.Services.Commands.CreateService
                 return _responseHandler.Unauthorized<ServiceDto>("You are not a member of this official entity.");
             }
 
-            if (membership.CanManageServices())
+            if (!membership.CanManageServices())
             {
                 return _responseHandler.Unauthorized<ServiceDto>("You do not have permission to create services.");
             }

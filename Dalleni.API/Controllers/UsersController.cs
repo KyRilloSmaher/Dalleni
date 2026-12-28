@@ -59,6 +59,7 @@ namespace Dalleni.API.Controllers
         /// <summary>
         /// Retrieve user details by their Email
         /// </summary>
+        [Authorize(AuthenticationSchemes = JwtBearerDefaults.AuthenticationScheme, Roles = Dalleni.Domin.Helpers.Roles.Admin)]
         [HttpGet(APIROUTES.User.GetByEmail)]
 
         public async Task<IActionResult> GetUserByEmailAsync([FromRoute]string email)
@@ -97,6 +98,7 @@ namespace Dalleni.API.Controllers
         {
             var userId = User.Claims.FirstOrDefault(c => c.Type == ClaimTypes.NameIdentifier)?.Value;
             var userIdGuid = Guid.Parse(userId);
+            dto.Id = GetCurrentUserId();
             var result = await _mediator.Send(new UpdateProfileCommand(dto));
             return FinalResponse(result);
         }
@@ -110,6 +112,7 @@ namespace Dalleni.API.Controllers
         {
             var userId = User.Claims.FirstOrDefault(c => c.Type == ClaimTypes.NameIdentifier)?.Value;
             var userIdGuid = Guid.Parse(userId);
+            dto.Id = GetCurrentUserId();
             var result = await _mediator.Send(new UpdateProfileImageCommand(dto));
             return FinalResponse(result);
         }
@@ -128,9 +131,14 @@ namespace Dalleni.API.Controllers
         /// Delete a user account by their unique identifier. This is a soft delete, allowing for potential restoration later.
         /// </summary>
 
+        [Authorize(AuthenticationSchemes = JwtBearerDefaults.AuthenticationScheme)]
         [HttpDelete(APIROUTES.User.Delete)]
         public async Task<IActionResult> DeleteUserAsync(Guid id)
         {
+            // People may delete only their own account; admins may delete any.
+            if (id != GetCurrentUserId() && !User.IsInRole("ADMIN") && !User.IsInRole("Admin"))
+                return StatusCode(StatusCodes.Status403Forbidden);
+
             var result = await _mediator.Send(new DeleteAccountCommand(id));
             return FinalResponse(result);
         }

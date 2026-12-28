@@ -50,6 +50,9 @@ namespace Dalleni.Application.Features.Users.Commands.RestoreAccount
                 return _responseHandler.NotFound<TokenReponseDto>(SystemMessages.NOT_FOUND);
             }
 
+            if (!await _unitOfWork.UserManager.CheckPasswordAsync(user, request.Password))
+                return _responseHandler.BadRequest<TokenReponseDto>(SystemMessages.INVALID_CREDENTIALS);
+
             if (!user.IsDeleted)
             {
                 _logger.LogInformation("User with email {Email} is not deleted.", request.Email);

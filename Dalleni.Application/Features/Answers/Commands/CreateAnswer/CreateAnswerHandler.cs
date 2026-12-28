@@ -43,7 +43,7 @@ namespace Dalleni.Application.Features.Answers.Commands.CreateAnswer
 
                 return _responseHandler.Success(answer.Id, SystemMessages.RECORD_ADDED);
             }
-            catch (Exception ex)
+            catch (Dalleni.Domin.Exceptions.AppException ex)
             {
                 _logger.LogError(ex, "Error creating answer for question {QuestionId}", request.dto.QuestionId);
                 return _responseHandler.BadRequest<Guid>(ex.Message);

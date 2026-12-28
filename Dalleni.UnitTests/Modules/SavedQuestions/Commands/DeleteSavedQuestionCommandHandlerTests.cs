@@ -26,7 +26,7 @@ public class DeleteSavedQuestionCommandHandlerTests
     public async Task Handle_ExistingSavedQuestion_DeletesAndReturnsSuccess()
     {
         var savedQuestion = EndpointTestData.SavedQuestion();
-        var command = new DeleteSavedQuestionCommand(savedQuestion.Id);
+        var command = new DeleteSavedQuestionCommand(savedQuestion.Id, savedQuestion.UserId);
 
         _unitOfWorkMock.Setup(x => x.SavedQuestionsRepository.GetByIdAsync(savedQuestion.Id, true, It.IsAny<CancellationToken>()))
             .ReturnsAsync(savedQuestion);
@@ -43,7 +43,7 @@ public class DeleteSavedQuestionCommandHandlerTests
     [Fact]
     public async Task Handle_NotFound_ReturnsBadRequest()
     {
-        var command = new DeleteSavedQuestionCommand(Guid.NewGuid());
+        var command = new DeleteSavedQuestionCommand(Guid.NewGuid(), Guid.NewGuid());
 
         _unitOfWorkMock.Setup(x => x.SavedQuestionsRepository.GetByIdAsync(command.Id, true, It.IsAny<CancellationToken>()))
             .ReturnsAsync((SavedQuestion?)null);

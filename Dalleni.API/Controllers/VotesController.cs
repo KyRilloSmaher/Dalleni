@@ -47,6 +47,8 @@ namespace Dalleni.API.Controllers
         [ProducesResponseType(typeof(Response<NewVoteResponse>), StatusCodes.Status200OK)]
         public async Task<IActionResult> VoteQuestionAsync([FromRoute] Guid id, [FromQuery] VoteType type)
         {
+            if (!Enum.IsDefined(type))
+                return BadRequest("Vote type must be 0 (up) or 1 (down).");
             var userId = Guid.Parse(User.FindFirstValue(ClaimTypes.NameIdentifier)!);
             var result = await _mediator.Send(new VoteQuestionCommand(id, userId, type));
             return FinalResponse(result);
@@ -57,6 +59,8 @@ namespace Dalleni.API.Controllers
         [ProducesResponseType(typeof(Response<NewVoteResponse>), StatusCodes.Status200OK)]
         public async Task<IActionResult> VoteAnswerAsync([FromRoute] Guid id, [FromQuery] VoteType type)
         {
+            if (!Enum.IsDefined(type))
+                return BadRequest("Vote type must be 0 (up) or 1 (down).");
             var userId = Guid.Parse(User.FindFirstValue(ClaimTypes.NameIdentifier)!);
             var result = await _mediator.Send(new VoteAnswerCommand(id, userId, type));
             return FinalResponse(result);
