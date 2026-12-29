@@ -220,7 +220,7 @@ namespace Dalleni.Domin.Helpers
         #region Reward Endpoints
         public static class Rewards
         {
-            private const string Prefix = Root + "rewards/";
+            private const string Prefix = Root + "/rewards/";
             public const string Mine = Prefix + "me";
             public const string ByUser = Prefix + "user/{id:guid}";
         }
