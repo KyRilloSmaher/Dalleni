@@ -35,7 +35,7 @@ namespace Dalleni.Application.Features.Users.Commands.AdjustReputation
 
                 return _responseHandler.Success(true, SystemMessages.RECORD_UPDATED);
             }
-            catch (Exception ex)
+            catch (Dalleni.Domin.Exceptions.AppException ex)
             {
                 _logger.LogError(ex, "Error adjusting reputation for user {UserId}", request.UserId);
                 return _responseHandler.BadRequest<bool>(ex.Message);

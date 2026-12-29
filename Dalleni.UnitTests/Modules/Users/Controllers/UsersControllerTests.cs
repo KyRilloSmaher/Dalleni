@@ -114,7 +114,7 @@ public class UsersControllerTests
             .ReturnsAsync(response);
         var controller = new UsersController(_mediator.Object);
 
-        var result = await controller.RestoreUserAsync(new RestoreAccountRequest { Email = "test@example.com", PhoneNumber = "01000000000" });
+        var result = await controller.RestoreUserAsync(new RestoreAccountRequest { Email = "test@example.com", PhoneNumber = "01000000000", Password = "P@ssw0rd!" });
 
         Assert.Same(response, Assert.IsType<OkObjectResult>(result).Value);
     }
@@ -127,7 +127,10 @@ public class UsersControllerTests
             .ReturnsAsync(response);
         var controller = new UsersController(_mediator.Object);
 
-        var result = await controller.DeleteUserAsync(Guid.NewGuid());
+        var userId = Guid.NewGuid();
+        ControllerTestHelper.SetUser(controller, userId);
+
+        var result = await controller.DeleteUserAsync(userId);
 
         Assert.Same(response, Assert.IsType<OkObjectResult>(result).Value);
     }

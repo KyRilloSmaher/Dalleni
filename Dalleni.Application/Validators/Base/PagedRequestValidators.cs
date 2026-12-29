@@ -15,6 +15,9 @@ namespace Dalleni.Application.Validators.Base
             RuleFor(r => r.PageSize)
                 .GreaterThan(0)
                 .WithMessage("Page Size Should be Positive integer");
+            RuleFor(r => r.PageSize)
+                .LessThanOrEqualTo(100)
+                .WithMessage("Page Size must not exceed 100");
         }
     }
 }

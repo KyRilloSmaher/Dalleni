@@ -1,4 +1,5 @@
-﻿using Dalleni.Domin.Interfaces.Repositories;
+﻿using Dalleni.Domin.Helpers;
+using Dalleni.Domin.Interfaces.Repositories;
 using Dalleni.Domin.Models;
 using Microsoft.EntityFrameworkCore;
 
@@ -141,11 +142,43 @@ namespace Dalleni.Infrastructure.Persisitanse.Repositories
         // -----------------------------
         // Questions (Ranking)
         // -----------------------------
-        public IQueryable<Question> GetHotQuestionsAsync( CancellationToken cancellationToken = default)
+        public IQueryable<Question> GetFeedQuery(FeedSort sort)
         {
+            // No Includes: the caller projects straight to a DTO.
+            var query = GetQuery(false);
 
-            return  GetDetailedQuestionQuery(false)
-                .OrderByDescending(q => q.Score);
+            var ordered = sort switch
+            {
+                FeedSort.New => query.OrderByDescending(q => q.CreatedAt),
+                FeedSort.Top => query.OrderByDescending(q =>
+                    q.UpVotes * FeedRanking.UpVoteWeight
+                    - q.DownVotes * FeedRanking.DownVoteWeight
+                    + q.Answers.Count() * FeedRanking.AnswerWeight)
+                    .ThenByDescending(q => q.CreatedAt),
+                FeedSort.Unanswered => query
+                    .Where(q => !q.IsClosed && !q.Answers.Any())
+                    .OrderByDescending(q => q.CreatedAt),
+                _ => query
+                    .Select(q => new
+                    {
+                        Question = q,
+                        Points = q.UpVotes * FeedRanking.UpVoteWeight
+                            - q.DownVotes * FeedRanking.DownVoteWeight
+                            + q.Answers.Count() * FeedRanking.AnswerWeight
+                            + q.Views / FeedRanking.ViewsPerPoint
+                            + (q.AcceptedAnswerId != null ? FeedRanking.AcceptedBonus : 0)
+                    })
+                    .OrderByDescending(x =>
+                        Math.Log10(x.Points < 1 ? 1 : x.Points)
+                        + EF.Functions.DateDiffSecond(FeedRanking.Epoch, x.Question.CreatedAt) / FeedRanking.DecaySeconds
+                        - (x.Question.IsClosed ? FeedRanking.ClosedPenalty : 0))
+                    .ThenByDescending(x => x.Question.CreatedAt)
+                    .ThenBy(x => x.Question.Id)
+                    .Select(x => x.Question)
+            };
+
+            // A unique tie-breaker keeps pagination from repeating or skipping rows.
+            return sort == FeedSort.Hot ? ordered : ((IOrderedQueryable<Question>)ordered).ThenBy(q => q.Id);
         }
     }
 }

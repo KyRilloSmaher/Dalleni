@@ -52,7 +52,7 @@ namespace Dalleni.Application.Features.Tags.Commands.MergeTags
 
                 return _responseHandler.Success(true, SystemMessages.SUCCESS);
             }
-            catch (Exception ex)
+            catch (Dalleni.Domin.Exceptions.AppException ex)
             {
                 _logger.LogError(ex, "Error merging tag {SourceId} into {TargetId}", request.SourceTagId, request.TargetTagId);
                 return _responseHandler.BadRequest<bool>(ex.Message);

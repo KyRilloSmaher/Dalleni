@@ -1,4 +1,5 @@
-﻿
+﻿using Dalleni.Domin.Helpers;
+
 using System.Text.Json;
 using Dalleni.Domin.ResponsePattern;
 using Dalleni.Domin.Exceptions;
@@ -64,7 +65,7 @@ public class ErrorHandlerMiddleware
                 break;
 
             default:
-                response = _responseHandler.ServerError<object>(exception.Message);
+                response = _responseHandler.ServerError<object>(SystemMessages.SERVER_ERROR);
                 break;
         }
 

@@ -26,6 +26,15 @@ namespace Dalleni.Application.Features.Answers.Commands.UnAcceptAnswer
             {
                 return _responseHandler.NotFound<bool>(SystemMessages.NOT_FOUND);
             }
+            var question = await _unitOfWork.Questions.GetByIdAsync(answer.QuestionId, true, cancellationToken);
+            if (question == null)
+            {
+                return _responseHandler.NotFound<bool>(SystemMessages.RECORD_NOT_FOUND);
+            }
+            if (question.UserId != request.userId)
+            {
+                return _responseHandler.Forbidden<bool>(SystemMessages.ACCESS_DENIED);
+            }
             if (answer.UserId == request.userId)
             {
                 return _responseHandler.BadRequest<bool>(SystemMessages.CANNOT_UNACCEPT_OWN_ANSWER);
@@ -37,6 +46,7 @@ namespace Dalleni.Application.Features.Answers.Commands.UnAcceptAnswer
 
 
             answer.Unaccept();
+            question.ClearAcceptedAnswer(answer.Id);
 
             await _unitOfWork.SaveChangesAsync();
 

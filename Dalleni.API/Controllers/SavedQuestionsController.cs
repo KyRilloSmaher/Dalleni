@@ -39,7 +39,7 @@ namespace Dalleni.API.Controllers
 
         public async Task<IActionResult> CreateAsync([FromBody] AddSavedQuestionCommand command)
         {
-            var result = await _mediator.Send(command);
+            var result = await _mediator.Send(command with { UserId = GetCurrentUserId() });
             return FinalResponse(result);
 
         }
@@ -49,7 +49,7 @@ namespace Dalleni.API.Controllers
 
         public async Task<IActionResult> RemoveAsync([FromRoute]  Guid id)
         {
-            var result = await _mediator.Send(new DeleteSavedQuestionCommand(id));
+            var result = await _mediator.Send(new DeleteSavedQuestionCommand(id, GetCurrentUserId()));
             return FinalResponse(result);
 
         }

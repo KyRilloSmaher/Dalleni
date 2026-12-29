@@ -28,7 +28,7 @@ namespace Dalleni.Application.Features.Questions.Queries.GetPagedQuestions
         {
             Guid currentUserId = request.UserId;
 
-            var query = _unitOfWork.Questions.GetHotQuestionsAsync();
+            var query = _unitOfWork.Questions.GetFeedQuery(request.Sort);
             var projected = query.Select(q => new QuestionSummaryDto
             {
                 Id = q.Id,

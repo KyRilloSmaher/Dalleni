@@ -1,3 +1,4 @@
+using Dalleni.Domin.Exceptions;
 using Dalleni.Domin.Helpers;
 using Dalleni.Domin.Interfaces.Handlers;
 using Dalleni.Domin.Interfaces.Repositories;
@@ -66,7 +67,7 @@ namespace Dalleni.Application.Features.Questions.Commands.CreateQuestion
 
                 return _responseHandler.Success(question.Id, SystemMessages.RECORD_ADDED);
             }
-            catch (Exception ex)
+            catch (Dalleni.Domin.Exceptions.AppException ex)
             {
                 _logger.LogError(ex, "Error creating question");
                 return _responseHandler.BadRequest<Guid>(ex.Message);

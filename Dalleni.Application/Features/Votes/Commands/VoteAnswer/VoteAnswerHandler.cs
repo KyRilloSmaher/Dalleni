@@ -81,10 +81,15 @@ namespace Dalleni.Application.Features.Votes.Commands.VoteAnswer
 
                 return _responseHandler.Success(dto, SystemMessages.SUCCESS);
             }
-            catch (Exception ex)
+            catch (Dalleni.Domin.Exceptions.AppException ex)
             {
                 _logger.LogError(ex, "Error voting on answer {AnswerId}", request.AnswerId);
                 return _responseHandler.BadRequest<NewVoteResponse>(ex.Message);
+            }
+            catch (Exception ex)
+            {
+                _logger.LogError(ex, "Unexpected error while voting");
+                return _responseHandler.BadRequest<NewVoteResponse>(SystemMessages.SERVER_ERROR);
             }
         }
     }

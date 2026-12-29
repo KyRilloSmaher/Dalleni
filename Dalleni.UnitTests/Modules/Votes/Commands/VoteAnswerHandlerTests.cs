@@ -507,9 +507,7 @@ public class VoteAnswerHandlerTests
             CancellationToken.None);
 
         Assert.False(response.Succeeded);
-        Assert.Equal(
-            exceptionMessage,
-            response.Message);
+        Assert.Equal(SystemMessages.SERVER_ERROR, response.Message);
 
         _unitOfWorkMock.Verify(
             x => x.SaveChangesAsync(
@@ -546,9 +544,7 @@ public class VoteAnswerHandlerTests
             CancellationToken.None);
 
         Assert.False(response.Succeeded);
-        Assert.Equal(
-            "Save failed",
-            response.Message);
+        Assert.Equal(SystemMessages.SERVER_ERROR, response.Message);
 
         _unitOfWorkMock.Verify(
             x => x.SaveChangesAsync(

@@ -37,7 +37,7 @@ namespace Dalleni.Application.Features.Answers.Commands.UpdateAnswer
 
                 return _responseHandler.Success(true, SystemMessages.RECORD_UPDATED);
             }
-            catch (Exception ex)
+            catch (Dalleni.Domin.Exceptions.AppException ex)
             {
                 _logger.LogError(ex, "Error updating answer {AnswerId}", request.Id);
                 return _responseHandler.BadRequest<bool>(ex.Message);

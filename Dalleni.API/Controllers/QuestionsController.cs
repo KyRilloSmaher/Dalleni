@@ -42,10 +42,10 @@ namespace Dalleni.API.Controllers
 
         [HttpGet(APIROUTES.Questions.GetAllPaged)]
         [ProducesResponseType(typeof(Response<PaginatedResult<QuestionSummaryDto>>), StatusCodes.Status200OK)]
-        public async Task<IActionResult> GetAllPagedAsync([FromQuery] PagedRequest request)
+        public async Task<IActionResult> GetAllPagedAsync([FromQuery] PagedRequest request, [FromQuery] FeedSort sort = FeedSort.Hot)
         {
             var userId = GetCurrentUserId();
-            var result = await _mediator.Send(new GetPagedQuestionsQuery(request,userId));
+            var result = await _mediator.Send(new GetPagedQuestionsQuery(request, userId, sort));
             return FinalResponse(result);
         }
 

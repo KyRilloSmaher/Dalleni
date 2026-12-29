@@ -29,7 +29,7 @@ namespace Dalleni.Application.Features.Authantications.ResetPasssword
                 return _responseHandler.BadRequest<bool>(SystemMessages.USER_NOT_FOUND);
             }
 
-            if (!user.ResetPasswordConfirmed)
+            if (!user.ResetPasswordConfirmed || user.OTPExpiryTime is null || user.OTPExpiryTime < DateTime.UtcNow)
             {
                 return _responseHandler.BadRequest<bool>(SystemMessages.RESET_NOT_CONFIRMED);
             }
@@ -50,6 +50,7 @@ namespace Dalleni.Application.Features.Authantications.ResetPasssword
 
             await _unitOfWork.UserManager.UpdateSecurityStampAsync(user);
             user.ResetPasswordConfirmed = false;
+            user.OTPExpiryTime = null;
             await _unitOfWork.UserManager.UpdateAsync(user);
             await _unitOfWork.SaveChangesAsync(cancellationToken);
             return _responseHandler.Success(true, SystemMessages.PASSWORD_RESET_SUCCESS);

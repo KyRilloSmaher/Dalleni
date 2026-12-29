@@ -181,6 +181,20 @@ builder.Services.AddRateLimiter(options =>
     });
 
     options.RejectionStatusCode = StatusCodes.Status429TooManyRequests;
+
+    // Per client address; sign-in and code endpoints are much stricter.
+    options.GlobalLimiter = PartitionedRateLimiter.Create<HttpContext, string>(context =>
+    {
+        var client = context.Connection.RemoteIpAddress?.ToString() ?? "unknown";
+        var isAuth = context.Request.Path.StartsWithSegments("/api/auth");
+        return RateLimitPartition.GetFixedWindowLimiter(
+            $"{isAuth}:{client}",
+            _ => new FixedWindowRateLimiterOptions
+            {
+                PermitLimit = isAuth ? 15 : 200,
+                Window = TimeSpan.FromMinutes(1)
+            });
+    });
 });
 #endregion
 
@@ -224,6 +238,7 @@ app.UseCors(cors);
 
 app.UseMiddleware<Dalleni.API.Middlewares.ErrorHandlerMiddleware>();
 
+app.UseRateLimiter();
 app.UseAuthentication();
 app.UseAuthorization();
 

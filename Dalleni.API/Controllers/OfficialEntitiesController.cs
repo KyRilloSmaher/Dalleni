@@ -94,6 +94,7 @@ namespace Dalleni.API.Controllers
         /// <summary>
         /// Create a new official entity
         /// </summary>
+        [Authorize(AuthenticationSchemes = JwtBearerDefaults.AuthenticationScheme, Roles = Dalleni.Domin.Helpers.Roles.Admin)]
         [HttpPost(APIROUTES.OfficialEntities.Create)]
         // [Authorize(Roles = "Admin")]
         [ProducesResponseType(typeof(Response<Guid>), StatusCodes.Status200OK)]
@@ -109,7 +110,7 @@ namespace Dalleni.API.Controllers
         /// Update official entity details
         /// </summary>
         [HttpPut(APIROUTES.OfficialEntities.Update)]
-        // [Authorize(Roles = "Admin,EntityMember")]
+        // // Ownership is enforced by the handler.
         [ProducesResponseType(typeof(Response<bool>), StatusCodes.Status200OK)]
         [ProducesResponseType(typeof(Response<string>), StatusCodes.Status404NotFound)]
         [ProducesResponseType(typeof(Response<string>), StatusCodes.Status403Forbidden)]
@@ -123,6 +124,7 @@ namespace Dalleni.API.Controllers
         /// <summary>
         /// Verify an official entity (Admin only)
         /// </summary>
+        [Authorize(AuthenticationSchemes = JwtBearerDefaults.AuthenticationScheme, Roles = Dalleni.Domin.Helpers.Roles.Admin)]
         [HttpPost(APIROUTES.OfficialEntities.Verify)]
         // [Authorize(Roles = "Admin")]
         [ProducesResponseType(typeof(Response<bool>), StatusCodes.Status200OK)]
@@ -138,7 +140,7 @@ namespace Dalleni.API.Controllers
         /// Delete official entity (Soft delete)
         /// </summary>
         [HttpDelete(APIROUTES.OfficialEntities.Delete)]
-        [Authorize(Roles = "Admin,EntityMember")]
+        // Ownership is enforced by the handler.
         [ProducesResponseType(typeof(Response<bool>), StatusCodes.Status200OK)]
         [ProducesResponseType(typeof(Response<string>), StatusCodes.Status404NotFound)]
         [ProducesResponseType(typeof(Response<string>), StatusCodes.Status403Forbidden)]

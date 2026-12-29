@@ -30,7 +30,7 @@ namespace Dalleni.API.Controllers
         /// Creates an owner for an official entity.
         /// </summary>
         [HttpPost(APIROUTES.OfficialEntityMembers.CreateOwner)]
-        [Authorize(Roles = "ADMIN")]
+        [Authorize(Roles = Dalleni.Domin.Helpers.Roles.Admin)]
         [ProducesResponseType(typeof(Response<bool>), StatusCodes.Status200OK)]
         [ProducesResponseType(typeof(Response<string>), StatusCodes.Status400BadRequest)]
         [ProducesResponseType(typeof(Response<string>), StatusCodes.Status403Forbidden)]
@@ -45,7 +45,7 @@ namespace Dalleni.API.Controllers
         /// Invites a user to become a member of an official entity.
         /// </summary>
         [HttpPost(APIROUTES.OfficialEntityMembers.inviteMember)]
-        [Authorize(Roles = "EntitiyADMIN")]
+        // Membership permissions are checked by the handler.
         [ProducesResponseType(typeof(Response<bool>), StatusCodes.Status200OK)]
         [ProducesResponseType(typeof(Response<string>), StatusCodes.Status400BadRequest)]
         [ProducesResponseType(typeof(Response<string>), StatusCodes.Status403Forbidden)]

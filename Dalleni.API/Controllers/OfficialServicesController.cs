@@ -139,7 +139,7 @@ namespace Dalleni.API.Controllers
         /// Restore a deleted service
         /// </summary>
         [HttpPost(APIROUTES.Services.Restore)]
-        [Authorize(Roles = "Admin")]
+        [Authorize(Roles = Dalleni.Domin.Helpers.Roles.Admin)]
         [ProducesResponseType(typeof(Response<bool>), StatusCodes.Status200OK)]
         [ProducesResponseType(typeof(Response<string>), StatusCodes.Status404NotFound)]
         public async Task<IActionResult> RestoreAsync([FromRoute] Guid id)

@@ -217,6 +217,15 @@ namespace Dalleni.Domin.Helpers
         }
         #endregion
     
+        #region Reward Endpoints
+        public static class Rewards
+        {
+            private const string Prefix = Root + "/rewards/";
+            public const string Mine = Prefix + "me";
+            public const string ByUser = Prefix + "user/{id:guid}";
+        }
+        #endregion
+
         #region Notification Endpoints
         public static class Notifications
         {
@@ -224,6 +233,7 @@ namespace Dalleni.Domin.Helpers
             public const string GetMyNotifications = Prefix + "my-notifications";
             public const string MarkAsRead = Prefix +SingleRoute+ "/mark-as-read";
             public const string GetUnreadCount = Prefix + "unread-count";
+            public const string MarkAllAsRead = Prefix + "mark-all-as-read";
         }
         #endregion
     
