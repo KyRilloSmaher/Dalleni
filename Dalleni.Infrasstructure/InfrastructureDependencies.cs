@@ -89,6 +89,7 @@ namespace Dalleni.Infrasstructure
             services.AddScoped<IUnitOfWork, UnitOfWork>();
             services.AddScoped<IUnitOfWork<ApplicationUser>, UnitOfWork>();
             services.AddScoped<IDomainEventDispatcher, DomainEventDispatcher>();
+            services.AddScoped<IRewardService, Dalleni.Infrastructure.Services.RewardService>();
             services.AddScoped<INotificationRepository, NotificationRepository>();
             services.AddScoped<IUserDeviceRepository, UserDeviceRepository>();
             services.AddScoped<ISuccessedAnswerRepository,SuccessedAnswerRepository>();

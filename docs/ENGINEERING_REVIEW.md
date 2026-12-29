@@ -43,3 +43,12 @@
 7. The `Score` column no longer drives the feed; related and search still use it.
 8. Declared but unimplemented routes: tags by id/slug and CRUD, entity member management, entity stats, `my-devices`, rating restore.
 9. Integration tests against a real SQL Server for the feed and authorization rules.
+
+## Rewards
+- Badges and levels are defined once, in `Dalleni.Domin/Rewards/RewardCatalog.cs`.
+- Awarded after domain events (counter changes) and stored in `UserRewards`; the user gets a notification.
+- `GET /api/rewards/me` also backfills quietly for existing users; `GET /api/rewards/user/{id}` is read-only.
+- **Requires a migration before deploying:**
+  `dotnet ef migrations add AddUserRewards --project Dalleni.Infrasstructure --startup-project Dalleni.API`
+  then `dotnet ef database update --project Dalleni.Infrasstructure --startup-project Dalleni.API`.
+- Awards rely on the event dispatch path; anything it misses is picked up on the next `/rewards/me`.

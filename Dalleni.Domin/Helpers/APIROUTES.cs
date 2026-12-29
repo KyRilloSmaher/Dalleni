@@ -217,6 +217,15 @@ namespace Dalleni.Domin.Helpers
         }
         #endregion
     
+        #region Reward Endpoints
+        public static class Rewards
+        {
+            private const string Prefix = Root + "rewards/";
+            public const string Mine = Prefix + "me";
+            public const string ByUser = Prefix + "user/{id:guid}";
+        }
+        #endregion
+
         #region Notification Endpoints
         public static class Notifications
         {
